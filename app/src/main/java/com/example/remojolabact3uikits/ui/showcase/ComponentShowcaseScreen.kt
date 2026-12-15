@@ -25,6 +25,8 @@ import com.example.remojolabact3uikits.ui.components.KitCard
 import com.example.remojolabact3uikits.ui.components.KitTextField
 import com.example.remojolabact3uikits.ui.components.Status
 import com.example.remojolabact3uikits.ui.components.StatusChip
+import com.example.remojolabact3uikits.ui.components.KitBadgedAvatar
+
 
 @Composable
 fun ComponentShowcaseScreen(
@@ -77,6 +79,17 @@ fun ComponentShowcaseScreen(
                 trailing = { StatusChip(status) }
             ) {
                 Text("Hello, ${name.ifBlank { "student" }}! This card reads only from MaterialTheme.")
+            }
+
+            var online by rememberSaveable { mutableStateOf(true) }
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                KitBadgedAvatar(initials = "AR", online = online)
+                Text(if (online) "Online" else "Offline")
+                Switch(checked = online, onCheckedChange = { online = it })
             }
         }
     }
